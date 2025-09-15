@@ -1,0 +1,57 @@
+.nav {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(800px, 100% - 3rem);
+    margin-block-start: 2rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.075);
+    padding: 1rem;
+    padding-inline: 1rem;
+    background-color: hsl(0, 0%, 100%);
+    border-radius: 5px;
+    overflow: hidden;
+
+    &__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .toggle-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cta-btn {
+        color: teal;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background-color: peachpuff;
+        padding: 0.25rem 0.5rem;
+        box-shadow: 0 0 4px rgba(0, 0, 0, 0.075);
+    }
+
+    // TODO use the proper 3 layer structure for the bottom nav
+    &__bottom {
+        display: grid;
+        grid-template-rows: 0fr;
+        container: bottom-nav/inline-size;
+        
+        & > div {
+            overflow: hidden;
+        }
+
+        .card-container {
+            padding-block-start: 1rem;
+            display: grid;
+            gap: 0.5rem;
+
+            @container bottom-nav (width >= 680px) {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    }
+}
